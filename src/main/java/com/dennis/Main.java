@@ -1,8 +1,10 @@
 package com.dennis;
 
+import com.dennis.exception.InsufficientFundsException;
 import com.dennis.model.Account;
 import com.dennis.model.Bank;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -15,7 +17,7 @@ public class Main {
 
         Account account = bank.getAccount();
 
-        account.deposit(50000);
+        account.deposit(150);
         account.withdraw(100);
 
         IO.println(account);
@@ -27,7 +29,16 @@ public class Main {
             IO.println("[3]: withdraw");
             IO.println("[10]: exit");
 
-            int choice = scanner.nextInt();
+            int choice = 1;
+            try {
+                choice = scanner.nextInt();
+            }
+
+            catch (InputMismatchException e) {
+                scanner.nextLine();
+                IO.println("Write an integer!");
+            }
+
 
             switch (choice) {
 
@@ -39,6 +50,9 @@ public class Main {
 
                 case 10 -> {return;
                 }
+
+                default -> IO.println("Enter digits 1-3 or 10");
+
             }
         }
     }
